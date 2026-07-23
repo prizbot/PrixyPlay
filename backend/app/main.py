@@ -12,6 +12,12 @@ from app.websocket import handlers  # noqa: F401 registers socket event handlers
 
 Base.metadata.create_all(bind=engine)
 
+print("=" * 80)
+print("PrixyPlay Startup")
+print("CORS RAW:", repr(settings.cors_origins_raw))
+print("CORS LIST:", settings.cors_origins)
+print("=" * 80)
+
 fastapi_app = FastAPI(title="PrixyPlay")
 
 fastapi_app.add_middleware(
@@ -32,4 +38,8 @@ def health_check():
     return {"status": "ok"}
 
 
-app = socketio.ASGIApp(sio, other_asgi_app=fastapi_app, socketio_path="socket.io")
+app = socketio.ASGIApp(
+    sio,
+    other_asgi_app=fastapi_app,
+    socketio_path="socket.io",
+)
